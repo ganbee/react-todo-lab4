@@ -1,76 +1,313 @@
+/* Головна скляна картка */
 .container {
-  max-width: 800px;
-  margin: 1rem auto;
-  padding: 20px;
-  border: 1px solid #ccc;
-  border-radius: 0.5rem;
-  background-color: #f9f9f9;
-  font-family: system-ui, sans-serif;
+  width: 100%;
+  max-width: 680px;
+  padding: 32px;
+  border-radius: 24px;
+  background: rgba(30, 41, 59, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(99, 102, 241, 0.15);
+  animation: fadeInUp 0.45s ease-out;
 }
 
-.task-list {
-  list-style-type: none;
-  padding: 0;
+/* Заголовок з градієнтом */
+.container h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 24px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, #38bdf8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.task-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 0;
-  border-bottom: 1px solid #e5e5e5;
-}
-
-.task-item .title {
-  flex: 1;
-}
-
-.task-item .title.done {
-  text-decoration: line-through;
-  color: #888;
-}
-
-.edit-input {
-  flex: 1;
-  padding: 4px 8px;
-}
-
+/* Форма додавання завдання */
 .add-form {
   display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .add-form input {
   flex: 1;
-  padding: 6px 8px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 23, 42, 0.7);
+  color: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  transition: all 0.25s ease;
 }
 
+.add-form input::placeholder {
+  color: #64748b;
+}
+
+.add-form input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+  background: rgba(15, 23, 42, 0.95);
+}
+
+.add-form button {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.add-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+  filter: brightness(1.08);
+}
+
+.add-form button:active {
+  transform: translateY(0);
+}
+
+/* Лічильник виконаних завдань (стилізований як бейдж) */
+.counter {
+  display: inline-block;
+  margin-bottom: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Панель фільтрів */
 .filters {
   display: flex;
   gap: 8px;
-  margin-bottom: 12px;
+  padding: 5px;
+  margin-bottom: 22px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.filters button {
+  flex: 1;
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filters button:hover {
+  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .filters button.active {
-  background-color: #2563eb;
-  color: #fff;
+  color: #ffffff;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35);
 }
 
-button {
-  padding: 4px 10px;
+/* Список завдань */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Окрема картка завдання */
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: all 0.22s ease;
+  animation: slideIn 0.25s ease-out;
+}
+
+.task-item:hover {
+  transform: translateY(-2px);
+  background: rgba(30, 41, 59, 0.85);
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Кастомний чекбокс */
+.task-item input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  border: 2px solid #6366f1;
+  background: rgba(15, 23, 42, 0.8);
   cursor: pointer;
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
 }
 
-.counter {
-  margin: 8px 0;
-  color: #555;
+.task-item input[type='checkbox']:hover {
+  border-color: #818cf8;
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.35);
 }
 
+.task-item input[type='checkbox']:checked {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  border-color: #10b981;
+}
+
+.task-item input[type='checkbox']:checked::before {
+  content: '✓';
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Текст завдання */
+.task-item .title {
+  flex: 1;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: #f1f5f9;
+  word-break: break-word;
+  transition: all 0.25s ease;
+}
+
+.task-item .title.done {
+  text-decoration: line-through;
+  color: #64748b;
+  opacity: 0.75;
+}
+
+/* Поле редагування */
+.edit-input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #38bdf8;
+  background: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  font-size: 0.95rem;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+}
+
+/* Кнопки всередині завдання (Edit / Save та Delete / Cancel) */
+.task-item button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+/* Перша кнопка: Edit або Save */
+.task-item button:nth-of-type(1) {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+.task-item button:nth-of-type(1):hover {
+  background: #0284c7;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Друга кнопка: Delete або Cancel */
+.task-item button:nth-of-type(2) {
+  background: rgba(244, 63, 94, 0.14);
+  color: #fb7185;
+  border-color: rgba(244, 63, 94, 0.25);
+}
+
+.task-item button:nth-of-type(2):hover {
+  background: #e11d48;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Повідомлення про помилку та порожній список */
 .error {
-  color: #b91c1c;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: #fca5a5;
+  font-size: 0.9rem;
 }
 
 .empty {
-  color: #888;
+  text-align: center;
+  padding: 32px 16px;
+  color: #64748b;
+  font-size: 0.95rem;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  border-radius: 14px;
+}
+
+/* Анімації */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Адаптивність під телефон */
+@media (max-width: 520px) {
+  .container {
+    padding: 20px 16px;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .task-item {
+    flex-wrap: wrap;
+  }
 }
