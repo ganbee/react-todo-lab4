@@ -5,6 +5,7 @@ import TodoList from './components/TodoList';
 import UpdateList from './components/UpdateList';
 
 const API_URL = 'https://jsonplaceholder.typicode.com/todos';
+const STORAGE_KEY = 'react_todo_lab4_tasks';
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -12,19 +13,26 @@ function App() {
   const [error, setError] = useState('');
   const [filter, setFilter] = useState('all'); // all | active | done
 
-  // GET: завантаження завдань при першому відображенні
+  // Завантаження: беремо збережені завдання з localStorage або тягнемо початкові з API
   useEffect(() => {
     const fetchTasks = async () => {
       try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          setTasks(JSON.parse(saved));
+          setLoading(false);
+          return;
+        }
+
         const res = await axios.get(API_URL, { params: { _limit: 5 } });
-        setTasks(
-          res.data.map((item) => ({
-            id: item.id,
-            title: item.title,
-            done: item.completed,
-            local: false, // завдання існує на сервері
-          }))
-        );
+        const initialTasks = res.data.map((item) => ({
+          id: item.id,
+          title: item.title,
+          done: item.completed,
+          local: false,
+        }));
+        setTasks(initialTasks);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(initialTasks));
       } catch (err) {
         setError('Не вдалося завантажити завдання: ' + err.message);
       } finally {
@@ -34,13 +42,18 @@ function App() {
     fetchTasks();
   }, []);
 
+  // Автоматично зберігаємо кожну зміну списку в localStorage
+  useEffect(() => {
+    if (!loading) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+    }
+  }, [tasks, loading]);
+
   // POST: додавання нового завдання
   const addTask = async (title) => {
     setError('');
     try {
       await axios.post(API_URL, { title, completed: false, userId: 1 });
-      // jsonplaceholder завжди повертає id=201 і нічого не зберігає,
-      // тому для унікального key використовуємо власний id
       setTasks((prev) => [
         ...prev,
         { id: Date.now(), title, done: false, local: true },
@@ -50,7 +63,7 @@ function App() {
     }
   };
 
-  // PUT: оновлення завдання (спільна логіка для редагування і чекбокса)
+  // PUT: оновлення завдання
   const updateTask = async (id, changes) => {
     setError('');
     const task = tasks.find((t) => t.id === id);
